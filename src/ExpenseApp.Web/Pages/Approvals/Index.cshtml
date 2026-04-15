@@ -1,0 +1,84 @@
+@page
+@model ExpenseApp.Web.Pages.Approvals.IndexModel
+@{
+    ViewData["Title"] = "Pending Approvals";
+}
+
+<div class="container">
+    <h1 class="page-title">Pending Expense Approvals</h1>
+
+    @if (!string.IsNullOrEmpty(Model.Message))
+    {
+        <div class="alert @(Model.IsError ? "alert-danger" : "alert-success")" role="alert">@Model.Message</div>
+    }
+
+    @if (!Model.PendingExpenses.Any())
+    {
+        <p class="text-muted">No pending expenses require approval.</p>
+    }
+    else
+    {
+        <table class="table table-hover">
+            <thead>
+                <tr>
+                    <th>Employee</th><th>Type</th><th>Amount</th><th>Date</th><th>Description</th><th>Receipt</th><th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var expense in Model.PendingExpenses)
+                {
+                    <tr>
+                        <td>@expense.EmployeeNumber</td>
+                        <td>@expense.ExpenseType</td>
+                        <td>@expense.Amount.ToString("F2") @expense.CurrencyCode</td>
+                        <td>@expense.Date.ToString("yyyy-MM-dd")</td>
+                        <td>@expense.Description</td>
+                        <td>
+                            @if (!string.IsNullOrEmpty(expense.ReceiptStorageKey))
+                            {
+                                <a href="#" class="btn btn-sm btn-outline-secondary">View</a>
+                            }
+                        </td>
+                        <td>
+                            <form method="post" asp-page-handler="Approve" asp-route-id="@expense.Id" class="d-inline">
+                                @Html.AntiForgeryToken()
+                                <button type="submit" class="btn btn-sm btn-success">Approve</button>
+                            </form>
+                            <button type="button" class="btn btn-sm btn-danger"
+                                    data-expense-id="@expense.Id"
+                                    onclick="showRejectModal(this)">Reject</button>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+</div>
+
+<!-- Reject modal -->
+<div id="rejectModal" class="modal-backdrop" style="display:none;" aria-modal="true" role="dialog">
+    <div class="modal-dialog">
+        <form method="post" asp-page-handler="Reject" id="rejectForm">
+            @Html.AntiForgeryToken()
+            <input type="hidden" name="id" id="rejectExpenseId" />
+            <div class="form-group">
+                <label for="rejectionReason">Rejection reason (optional, max 500 characters)</label>
+                <textarea name="rejectionReason" id="rejectionReason" class="form-control" maxlength="500" rows="3"></textarea>
+            </div>
+            <button type="submit" class="btn btn-danger">Confirm Reject</button>
+            <button type="button" class="btn btn-secondary" onclick="hideRejectModal()">Cancel</button>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+<script>
+    function showRejectModal(btn) {
+        document.getElementById('rejectExpenseId').value = btn.dataset.expenseId;
+        document.getElementById('rejectModal').style.display = 'block';
+    }
+    function hideRejectModal() {
+        document.getElementById('rejectModal').style.display = 'none';
+    }
+</script>
+}

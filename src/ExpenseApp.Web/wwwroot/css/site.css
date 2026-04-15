@@ -1,0 +1,102 @@
+html {
+  font-size: 14px;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
+
+html {
+  position: relative;
+  min-height: 100%;
+}
+
+body {
+  margin-bottom: 60px;
+}
+
+.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
+  color: var(--bs-secondary-color);
+  text-align: end;
+}
+
+.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
+  text-align: start;
+}
+
+/* ── Expense App: Mobile-first additions ─────────────────────── */
+
+/* Stack form fields on small screens */
+.expense-form .row > [class*="col-"] {
+  margin-bottom: 1rem;
+}
+
+/* Compact card layout for expense list on mobile */
+.expense-card {
+  border-radius: 0.5rem;
+  padding: 1rem;
+  margin-bottom: 0.75rem;
+  background: var(--bs-body-bg);
+  box-shadow: 0 1px 3px rgba(0,0,0,.12);
+}
+
+.expense-card .expense-amount {
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.expense-card .expense-meta {
+  font-size: 0.8rem;
+  color: var(--bs-secondary-color);
+}
+
+/* Receipt toggle visibility */
+#receiptSection {
+  transition: opacity .2s ease;
+}
+
+/* Description character counter */
+.char-counter {
+  font-size: 0.75rem;
+  color: var(--bs-secondary-color);
+}
+
+.char-counter.near-limit {
+  color: var(--bs-warning);
+}
+
+.char-counter.at-limit {
+  color: var(--bs-danger);
+}
+
+/* Submit button full-width on mobile */
+@media (max-width: 575.98px) {
+  .btn-submit-expense {
+    width: 100%;
+  }
+
+  .expense-form .col-auto {
+    width: 100%;
+  }
+}
+
+/* Approval / admin tables: horizontal scroll on small screens */
+.table-responsive-wrapper {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Status badge colour overrides to match spec */
+.badge-pending    { background-color: var(--bs-warning);  color: var(--bs-dark); }
+.badge-approved   { background-color: var(--bs-success);  color: #fff; }
+.badge-rejected   { background-color: var(--bs-danger);   color: #fff; }
+.badge-sync-failed { background-color: var(--bs-danger);  color: #fff; }
+.badge-synced     { background-color: var(--bs-info);     color: #fff; }
+
+/* ── End mobile-first additions ──────────────────────────────── */

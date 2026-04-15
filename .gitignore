@@ -1,0 +1,64 @@
+## C# / .NET
+bin/
+obj/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+.vs/
+packages/
+
+## Build outputs
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+[Aa][Rr][Mm]/
+[Aa][Rr][Mm]64/
+bld/
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+
+## EF Core migrations backup
+*.mdf
+*.ldf
+*.ndf
+
+## Test results
+TestResults/
+coverage/
+*.coverage
+*.coveragexml
+*.cobertura.xml
+
+## Secrets — never commit
+**/secrets.json
+**/appsettings.secrets.json
+appsettings.Production.json
+
+## User-specific
+*.userprefs
+launchSettings.json
+
+## General
+.DS_Store
+Thumbs.db
+*.tmp
+*.swp
+*.log
+*.env
+.env*
+
+## IDE
+.vscode/settings.json
+.idea/
+*.iml
+
+## NuGet
+*.nupkg
+*.nuspec
+project.lock.json
+project.fragment.lock.json
+artifacts/

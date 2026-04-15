@@ -1,0 +1,100 @@
+@page
+@model ExpenseApp.Web.Pages.Expenses.IndexModel
+@{
+    ViewData["Title"] = "Submit Expense";
+}
+
+<div class="container">
+    <h1 class="page-title">Submit an Expense</h1>
+
+    @if (!string.IsNullOrEmpty(Model.SuccessMessage))
+    {
+        <div class="alert alert-success" role="alert">@Model.SuccessMessage</div>
+    }
+    @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+    {
+        <div class="alert alert-danger" role="alert">@Model.ErrorMessage</div>
+    }
+
+    <form method="post" enctype="multipart/form-data" id="expenseForm" novalidate>
+        @Html.AntiForgeryToken()
+
+        <!-- Employee Number (read-only) -->
+        <div class="form-group">
+            <label asp-for="Input.EmployeeNumber">Employee Number</label>
+            <input asp-for="Input.EmployeeNumber" class="form-control" readonly />
+            <span asp-validation-for="Input.EmployeeNumber" class="text-danger"></span>
+        </div>
+
+        <!-- Expense Type -->
+        <div class="form-group">
+            <label asp-for="Input.ExpenseType">Expense Type <span class="required">*</span></label>
+            <select asp-for="Input.ExpenseType" asp-items="Model.ExpenseTypeOptions" class="form-control" required>
+                <option value="">— Select —</option>
+            </select>
+            <span asp-validation-for="Input.ExpenseType" class="text-danger"></span>
+        </div>
+
+        <!-- Amount + Currency -->
+        <div class="form-row">
+            <div class="form-group col-md-6">
+                <label asp-for="Input.Amount">Amount <span class="required">*</span></label>
+                <input asp-for="Input.Amount" type="number" class="form-control" step="0.01" min="0.01" max="9999999.99" required id="amountInput" />
+                <span asp-validation-for="Input.Amount" class="text-danger"></span>
+            </div>
+            <div class="form-group col-md-6">
+                <label asp-for="Input.CurrencyCode">Currency <span class="required">*</span></label>
+                <select asp-for="Input.CurrencyCode" asp-items="Model.CurrencyOptions" class="form-control" required>
+                    <option value="">— Select —</option>
+                </select>
+                <span asp-validation-for="Input.CurrencyCode" class="text-danger"></span>
+            </div>
+        </div>
+
+        <!-- Date -->
+        <div class="form-group">
+            <label asp-for="Input.Date">Date <span class="required">*</span></label>
+            <input asp-for="Input.Date" type="date" class="form-control" required />
+            <span asp-validation-for="Input.Date" class="text-danger"></span>
+        </div>
+
+        <!-- Description -->
+        <div class="form-group">
+            <label asp-for="Input.Description">Description</label>
+            <textarea asp-for="Input.Description" class="form-control" rows="3" maxlength="150" id="descriptionInput"></textarea>
+            <small id="descCounter" class="form-text text-muted">0 / 150</small>
+            <span asp-validation-for="Input.Description" class="text-danger"></span>
+        </div>
+
+        <!-- Receipt -->
+        <div class="form-group">
+            <label for="receipt">
+                Receipt
+                <span id="receiptRequiredLabel" class="text-muted">(Optional)</span>
+            </label>
+            <input type="file" id="receipt" name="receipt" class="form-control-file"
+                   accept="image/jpeg,image/png,application/pdf" />
+            <small class="form-text text-muted">JPEG, PNG or PDF. Max 5 MB.</small>
+            <span id="receiptError" class="text-danger"></span>
+        </div>
+
+        <input type="hidden" asp-for="Input.IdempotencyKey" />
+
+        <button type="submit" class="btn btn-primary" id="submitBtn">Submit Expense</button>
+    </form>
+
+    <!-- Expense List -->
+    <hr />
+    <h2>My Expenses</h2>
+    <div id="expenseList">
+        <p class="text-muted">Loading expenses…</p>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        const receiptThreshold = @Model.ReceiptThreshold;
+    </script>
+    <script src="~/js/expenses.js" asp-append-version="true"></script>
+}

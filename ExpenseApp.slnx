@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/ExpenseApp.Application/ExpenseApp.Application.csproj" />
+    <Project Path="src/ExpenseApp.Domain/ExpenseApp.Domain.csproj" />
+    <Project Path="src/ExpenseApp.Infrastructure/ExpenseApp.Infrastructure.csproj" />
+    <Project Path="src/ExpenseApp.Web/ExpenseApp.Web.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/ExpenseApp.IntegrationTests/ExpenseApp.IntegrationTests.csproj" />
+    <Project Path="tests/ExpenseApp.UnitTests/ExpenseApp.UnitTests.csproj" />
+  </Folder>
+</Solution>

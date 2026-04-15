@@ -1,0 +1,48 @@
+@page
+@model ExpenseApp.Web.Pages.Admin.SyncModel
+@{
+    ViewData["Title"] = "D365 Sync Failures";
+}
+
+<div class="container">
+    <h1 class="page-title">D365 Sync Failures</h1>
+
+    @if (!string.IsNullOrEmpty(Model.Message))
+    {
+        <div class="alert @(Model.IsError ? "alert-danger" : "alert-success")" role="alert">@Model.Message</div>
+    }
+
+    @if (!Model.FailedExpenses.Any())
+    {
+        <p class="text-muted">No failed D365 sync records.</p>
+    }
+    else
+    {
+        <table class="table table-hover">
+            <thead>
+                <tr>
+                    <th>ID</th><th>Employee</th><th>Amount</th><th>Date</th><th>Failure Reason</th><th>Last Attempt</th><th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var expense in Model.FailedExpenses)
+                {
+                    <tr>
+                        <td><code>@expense.Id.ToString()[..8]</code></td>
+                        <td>@expense.EmployeeNumber</td>
+                        <td>@expense.Amount.ToString("F2") @expense.CurrencyCode</td>
+                        <td>@expense.Date.ToString("yyyy-MM-dd")</td>
+                        <td><small class="text-danger">@expense.FailureReason</small></td>
+                        <td>@expense.LastD365AttemptAt?.ToString("yyyy-MM-dd HH:mm")</td>
+                        <td>
+                            <form method="post" asp-page-handler="Retry" asp-route-id="@expense.Id">
+                                @Html.AntiForgeryToken()
+                                <button type="submit" class="btn btn-sm btn-warning">Re-sync</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+</div>
